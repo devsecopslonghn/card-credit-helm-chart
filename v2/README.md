@@ -35,3 +35,13 @@ with the v2 frontend proxy. Default chart values still do not enable ingress.
 Keep the previous deployments/services and secret for rollback; keep pruning off.
 Rollback the parent application to root path, release `card-credit`, without the
 v2 values file. Do not delete the new PVC or reuse it for the legacy Mongo app.
+
+## Owner-selected access without login
+
+On 2026-12-03 the owner explicitly chose to let anyone opening the site view and
+change its data. Production values therefore select `publicAccess: true` with a
+compatible backend image. Chart defaults remain false. This sets `PUBLIC_ACCESS`
+independently from demo: `DEMO_MODE=false`, `SEED_DEMO_DATA=false`, the existing PVC
+and real SMTP/IMAP runtime configuration are retained. The matching frontend opens
+the dashboard directly and hides logout. To restore password access, set
+`publicAccess: false`; the existing owner hash remains in the runtime secret.

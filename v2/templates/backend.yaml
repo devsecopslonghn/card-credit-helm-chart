@@ -43,6 +43,8 @@ spec:
             - {name: PORT, value: "4310"}
             - {name: DEMO_MODE, value: "false"}
             - {name: SEED_DEMO_DATA, value: "false"}
+            - name: PUBLIC_ACCESS
+              value: {{ .Values.publicAccess | quote }}
             - {name: DATABASE_PATH, value: "/app/data/card-credit.sqlite"}
             - name: APP_ORIGIN
               value: {{ .Values.appOrigin | quote }}

@@ -1,5 +1,7 @@
 # Selected explicitly by the card-credit GitOps application after staging checks.
 appOrigin: https://card-credit.apps.drgdevlab.com
+# The owner explicitly chose access without login on 2026-12-03.
+publicAccess: true
 storage:
   className: longhorn-workers
 ingress:
