@@ -2,12 +2,18 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: {{ .Release.Name }}
+  name: {{ default .Release.Name .Values.ingress.name }}
+  {{- with .Values.ingress.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 spec:
   ingressClassName: {{ .Values.ingress.className }}
   tls:
     - hosts: [{{ .Values.ingress.host | quote }}]
-      secretName: {{ .Values.ingress.tlsSecret }}
+      {{- with .Values.ingress.tlsSecret }}
+      secretName: {{ . | quote }}
+      {{- end }}
   rules:
     - host: {{ .Values.ingress.host | quote }}
       http:
