@@ -1,0 +1,28 @@
+# This v2 chart is opt-in: the live legacy Argo application still uses repo root.
+appOrigin: https://card-credit-v2.apps.drgdevlab.com
+runtimeSecret: card-credit-v2-runtime
+imagePullSecret: ghcr-pull
+image:
+  frontend:
+    repository: ghcr.io/devsecopslonghn/card-credit-fe
+    tag: 3607389a28816d5eb21d531c833f1356bb792ea7@sha256:4207e30b22d0ecf269686e846ecbf8a8c3b3cafc32989998614aaab2de621e3f
+  backend:
+    repository: ghcr.io/devsecopslonghn/card-credit-be
+    tag: 5b1ddc8bb0f6d621c5de82745f878a7054cd1d2d@sha256:c4be71b8fdf5608e0bd5c498a1d7100b9bf7828e34f9009ccca877fcb4e5efca
+  pullPolicy: IfNotPresent
+storage:
+  size: 1Gi
+  className: ""
+frontend:
+  resources:
+    requests: {cpu: 50m, memory: 64Mi}
+    limits: {cpu: "1", memory: 256Mi}
+backend:
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {cpu: "1", memory: 768Mi}
+ingress:
+  enabled: false
+  className: nginx
+  host: card-credit-v2.apps.drgdevlab.com
+  tlsSecret: card-credit-v2-tls

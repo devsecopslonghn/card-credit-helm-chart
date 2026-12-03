@@ -1,0 +1,6 @@
+apiVersion: v2
+name: card-credit-v2
+description: Statement-first Card Credit frontend and SQLite API
+type: application
+version: 2.0.0
+appVersion: "2.0.0"

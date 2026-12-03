@@ -1,13 +1,10 @@
 name: Helm chart CI
-
 on:
   push:
     branches: [master, main]
   pull_request:
-
 permissions:
   contents: read
-
 jobs:
   validate:
     uses: devsecopslonghn/.github/.github/workflows/helm-validate.yml@9dce2f58f486a6bfb0a0d25c1ad901aaa342d0df
@@ -16,3 +13,21 @@ jobs:
       release_name: card-credit
       namespace: card-credit
       minimum_kind_count: 8
+  validate-v2:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4
+      - name: Validate opt-in v2 with both ingress modes
+        run: |
+          helm lint --strict v2
+          helm template card-credit-v2 v2 --namespace card-credit-v2 > rendered-v2.yaml
+          helm template card-credit-v2 v2 --namespace card-credit-v2 --set ingress.enabled=true > rendered-v2-ingress.yaml
+          test "$(grep -c ^kind: rendered-v2.yaml)" -ge 5
+          test "$(grep -c ^kind: rendered-v2-ingress.yaml)" -ge 6
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: rendered-helm-manifest-v2
+          path: rendered-v2*.yaml

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "appOrigin",
+    "runtimeSecret",
+    "image"
+  ],
+  "properties": {
+    "appOrigin": {
+      "type": "string",
+      "pattern": "^https://[^/]+$"
+    },
+    "runtimeSecret": {
+      "type": "string",
+      "minLength": 1
+    },
+    "image": {
+      "type": "object",
+      "required": [
+        "frontend",
+        "backend"
+      ],
+      "properties": {
+        "frontend": {
+          "type": "object",
+          "required": [
+            "repository",
+            "tag"
+          ],
+          "properties": {
+            "repository": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tag": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}@sha256:[a-f0-9]{64}$"
+            }
+          }
+        },
+        "backend": {
+          "type": "object",
+          "required": [
+            "repository",
+            "tag"
+          ],
+          "properties": {
+            "repository": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tag": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}@sha256:[a-f0-9]{64}$"
+            }
+          }
+        }
+      }
+    }
+  }
+}
