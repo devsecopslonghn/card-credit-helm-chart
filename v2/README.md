@@ -19,3 +19,19 @@ the public ingress. Keep the legacy release and its retained login accounts for 
 Helm uninstall retains the PVC. Use SQLite online backup before any future data reset.
 
 Checks: helm lint --strict v2; helm template card-credit-v2 v2; render with ingress.enabled=true.
+
+## Production cutover
+
+The owner authorized switching the existing website to v2. Stage the independent
+`card-credit-v2` release in namespace `card-credit` with ingress disabled and its
+own `card-credit-v2-data` PVC (`longhorn-workers`). The runtime secret is prepared
+outside Git. Verify authenticated API behavior and persistence before routing users.
+
+The parent GitOps application selects path `v2`, release `card-credit-v2`, and
+`values-production.yaml`. That file reuses the existing ingress name and hostname
+and the ingress controller's wildcard certificate. It replaces the legacy route
+with the v2 frontend proxy. Default chart values still do not enable ingress.
+
+Keep the previous deployments/services and secret for rollback; keep pruning off.
+Rollback the parent application to root path, release `card-credit`, without the
+v2 values file. Do not delete the new PVC or reuse it for the legacy Mongo app.

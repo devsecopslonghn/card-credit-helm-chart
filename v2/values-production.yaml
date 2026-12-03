@@ -1,0 +1,13 @@
+# Selected explicitly by the card-credit GitOps application after staging checks.
+appOrigin: https://card-credit.apps.drgdevlab.com
+storage:
+  className: longhorn-workers
+ingress:
+  enabled: true
+  name: card-credit
+  host: card-credit.apps.drgdevlab.com
+  # Use the ingress controller's existing wildcard certificate.
+  tlsSecret: ""
+  annotations:
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    portal.drgdevlab.com/title: Card Credit
