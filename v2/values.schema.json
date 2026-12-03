@@ -7,6 +7,9 @@
     "image"
   ],
   "properties": {
+    "publicAccess": {
+      "type": "boolean"
+    },
     "appOrigin": {
       "type": "string",
       "pattern": "^https://[^/]+$"
