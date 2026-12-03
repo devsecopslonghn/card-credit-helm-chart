@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
-repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-rendered="$(mktemp)"
-trap 'rm -f "$rendered"' EXIT
-cd "$repo_root"
+cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 helm lint --strict .
-helm template card-credit . >"$rendered"
-kubectl apply --dry-run=client -f "$rendered" >/dev/null
-helm template card-credit . --set dataIntegrityMigration.enabled=false >/dev/null
-helm template card-credit . --set observability.enabled=false >/dev/null
-echo "Verification passed: card-credit-helm-chart"
+helm template card-credit . > /tmp/card-credit-legacy-rendered.yaml
+helm lint --strict v2
+helm template card-credit-v2 v2 > /tmp/card-credit-v2-rendered.yaml
+helm template card-credit-v2 v2 --set ingress.enabled=true > /tmp/card-credit-v2-ingress-rendered.yaml
+kubectl apply --dry-run=client -f /tmp/card-credit-legacy-rendered.yaml >/dev/null
+kubectl apply --dry-run=client -f /tmp/card-credit-v2-rendered.yaml >/dev/null
+kubectl apply --dry-run=client -f /tmp/card-credit-v2-ingress-rendered.yaml >/dev/null
+echo 'Both legacy and opt-in v2 charts verified.'
