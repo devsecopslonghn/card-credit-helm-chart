@@ -1,4 +1,4 @@
-# This v2 chart is opt-in: the live legacy Argo application still uses repo root.
+# This v2 chart is opt-in: the root chart describes the historical Mongo release.
 appOrigin: https://card-credit-v2.apps.drgdevlab.com
 runtimeSecret: card-credit-v2-runtime
 publicAccess: false
@@ -6,10 +6,10 @@ imagePullSecret: ghcr-pull
 image:
   frontend:
     repository: ghcr.io/devsecopslonghn/card-credit-fe
-    tag: bb07d1a24825b4b95f37c5a4fa01a7b84fe6cee4@sha256:24b2fe8b65f4dfefdc1d52f0aa388b387efa49baab94ff3fe9d0b7f4316c8153
+    tag: 213b53ec9eaf959941eecc036816dd9e8878fa46@sha256:3af9b8c4dfec85480969cc641d4db92ef6a44ab7b1d121fc3bf9a98f9e0effda
   backend:
     repository: ghcr.io/devsecopslonghn/card-credit-be
-    tag: 483659c3947ad418eadbc52d4d1a73aa0cec601c@sha256:bc3b5bf8034176b2eed29b9f221276dea3741db56f3260d1e6e94ecc447425b8
+    tag: 5a2b7432ad852ae1da7990517396c58066067531@sha256:2224f52136cdfab8d93257fb7d9c5c5d84b47added1d3a8b486901740de8d75c
   pullPolicy: IfNotPresent
 storage:
   size: 1Gi
