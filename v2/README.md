@@ -1,7 +1,7 @@
 # Card Credit v2 rollout boundary
 
-This chart is at path `v2/`, separate from the existing live legacy chart at repo root.
-Merging source/image changes does not switch the running Argo CD application's path.
+This chart is at path `v2/`, separate from the historical legacy chart at repo root.
+See the [acceptance record](ACCEPTANCE.md) for the checked release boundary and rollback.
 FE/BE images must both be v2; pin each to the SHA@digest in its release-metadata artifact.
 
 Before deploying: create a NEW runtime Secret with OWNER_PASSWORD_HASH from the BE
@@ -20,7 +20,11 @@ Helm uninstall retains the PVC. Use SQLite online backup before any future data 
 
 Checks: helm lint --strict v2; helm template card-credit-v2 v2; render with ingress.enabled=true.
 
-## Production cutover
+## Historical production cutover
+
+The parent removed this application after cutover. See the [status and history](../README.md).
+The following describes the previous deployment and rollback assumptions.
+Do not run these steps against a retired or unverified target.
 
 The owner authorized switching the existing website to v2. Stage the independent
 `card-credit-v2` release in namespace `card-credit` with ingress disabled and its
