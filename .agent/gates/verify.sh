@@ -33,3 +33,10 @@ if grep -Eq 'kind: Job|Mongo|MONGO_|MCP_' "$production"; then
   exit 1
 fi
 echo 'Both legacy and opt-in v2 charts verified.'
+helm lint --strict starter
+helm template card-credit starter --namespace card-credit --set ingress.enabled=true > "$out/starter.yaml"
+kubectl apply --dry-run=client -f "$out/starter.yaml" >/dev/null
+for component in fe be; do
+  grep -Eq "image: \"ghcr[.]io/devsecopslonghn/card-credit-$component:[0-9a-f]{40}@sha256:[0-9a-f]{64}\"$" "$out/starter.yaml"
+done
+grep -q 'claimName: card-credit-data' "$out/starter.yaml"

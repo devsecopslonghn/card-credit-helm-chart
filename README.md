@@ -1,3 +1,9 @@
+# Active release
+
+Argo CD deploys only starter/ with ingress.enabled=true. Public HTTPS exposes a greeting and SQLite health check. No user data, mail, login or writes via HTTP. Require identity and backups before introducing private data. One backend uses a retained 1 Gi Longhorn PVC. Promote the exact SHA and digest from each master release-metadata artifact via chart PR. Revert the pin commit for rollback within the starter series. Never roll back to a business app on this volume.
+
+## Historical documentation
+
 # card-credit-helm-chart
 
 Standalone Helm chart for the Card Credit frontend and backend.
