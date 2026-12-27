@@ -1,6 +1,8 @@
 # Active release
 
-Argo CD deploys only starter/ with ingress.enabled=true. Public HTTPS exposes a greeting and SQLite health check. No user data, mail, login or writes via HTTP. Require identity and backups before introducing private data. One backend uses a retained 1 Gi Longhorn PVC. Promote the exact SHA and digest from each master release-metadata artifact via chart PR. Revert the pin commit for rollback within the starter series. Never roll back to a business app on this volume.
+Argo CD deploys starter/ with ingress.enabled=true. The public HTTPS endpoint serves the login page and /api/health. Private routes return 503 until backend.auth.existingSecret points at a Vault-managed Secret containing CARD_CREDIT_ACCESS_KEY. Use a random 32+ character key. Secure cookies require HTTPS.
+
+Preserve card-credit-data (SQLite, 1 Gi Longhorn). Before recording real data verify login, access denial, export/restore and volume backups. Promote scanned master release metadata through a chart PR. To roll back this release restore the previous starter image pins together and retain the PVC. Never run legacy hooks against it.
 
 ## Historical documentation
 

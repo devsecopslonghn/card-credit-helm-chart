@@ -2,10 +2,10 @@ imagePullSecret: ""
 image:
   frontend:
     repository: ghcr.io/devsecopslonghn/card-credit-fe
-    tag: 15fc516e93fdd9ef4687fcdf6cee4e54f80d370c@sha256:a3e0b10627c12a5ba0649825f458bcd37bb5fc5496df0de5a466a4cd92b26565
+    tag: c4689c98d69f67684583955cb33364bd109da414@sha256:c7599518a34d41399885ac4882e67f87d71023e9457af381be45fbafc3837d60
   backend:
     repository: ghcr.io/devsecopslonghn/card-credit-be
-    tag: 4fbd5fa3b2a91c93aa029e5e38de822a61c565b6@sha256:2f9fe7be596cf407c21341174a721b27a359c6b9ab9eb8a8f86976aa5241dfb5
+    tag: 78eaeeb8b5436825161f63363bf6adcded5ba565@sha256:a14ab5a365d0dbab4614b6080a46cd537a979fcc6d56167512c281e20cde852f
   pullPolicy: IfNotPresent
 storage:
   size: 1Gi
@@ -15,6 +15,9 @@ frontend:
     requests: {cpu: 50m, memory: 64Mi}
     limits: {cpu: "1", memory: 256Mi}
 backend:
+  auth:
+    existingSecret: ""
+    key: CARD_CREDIT_ACCESS_KEY
   resources:
     requests: {cpu: 100m, memory: 256Mi}
     limits: {cpu: "1", memory: 768Mi}
