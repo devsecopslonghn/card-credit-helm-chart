@@ -1,3 +1,4 @@
+{{- include "starter.validateMcp" . -}}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -46,6 +47,17 @@ spec:
                 secretKeyRef:
                   name: {{ .Values.backend.auth.existingSecret | quote }}
                   key: {{ required "backend.auth.key is required when backend.auth.existingSecret is set" .Values.backend.auth.key | quote }}
+            {{- end }}
+            {{- if .Values.backend.mcp.enabled }}
+            - {name: MCP_ENABLED, value: "true"}
+            - {name: MCP_RESOURCE, value: {{ .Values.backend.mcp.resource | quote }}}
+            - {name: MCP_ISSUER, value: {{ .Values.backend.mcp.issuer | quote }}}
+            - {name: MCP_JWKS_URL, value: {{ .Values.backend.mcp.jwksUrl | quote }}}
+            - name: MCP_OWNER_SUBJECT
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.backend.mcp.existingSecret | quote }}
+                  key: {{ .Values.backend.mcp.key | quote }}
             {{- end }}
           securityContext:
             allowPrivilegeEscalation: false

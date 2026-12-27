@@ -30,6 +30,7 @@ if grep -Eq 'kind: Job|Mongo|MONGO_|MCP_' "$production"; then
 fi
 echo 'Both legacy and opt-in v2 charts verified.'
 helm lint --strict starter
+./.agent/gates/verify-mcp.sh
 helm template card-credit starter --namespace card-credit --set ingress.enabled=true > "$out/starter.yaml"
 for component in fe be; do
   grep -Eq "image: \"ghcr[.]io/devsecopslonghn/card-credit-$component:[0-9a-f]{40}@sha256:[0-9a-f]{64}\"$" "$out/starter.yaml"
