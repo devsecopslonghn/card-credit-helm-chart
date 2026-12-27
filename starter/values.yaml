@@ -2,10 +2,10 @@ imagePullSecret: ""
 image:
   frontend:
     repository: ghcr.io/devsecopslonghn/card-credit-fe
-    tag: 04148cf8b9d841a20ec1a71179315c38fa71eed2@sha256:874149202257ca724ea87fe542a4f98059095a3f51b535dfb4d5860d4200b0e5
+    tag: 30e8ec10505125f28770a8aadf643ee90db1ae31@sha256:8bab35ad15c3d9fcb826fbeb2a890f9888d54b92c53ad2b11e413508d01fdb17
   backend:
     repository: ghcr.io/devsecopslonghn/card-credit-be
-    tag: cb16c53aa605f1ff12622f81558c9edf69190e6d@sha256:82e5dfb796488aabe307d7c90dcabef38135f9c704c9b24b5f888fe8cd7e93ee
+    tag: 3418305ccd9adafbf5c8811e6bdedbb913313922@sha256:e6851ecfdf08a53b1f92211f18fdc8d815c3fdc5730a37db2943728381f45276
   pullPolicy: IfNotPresent
 storage:
   size: 1Gi
