@@ -1,4 +1,7 @@
 {{- define "starter.validateMcp" -}}
+{{- if not (kindIs "bool" .Values.backend.requestOfflineAccess) -}}
+  {{- fail "backend.requestOfflineAccess must be a boolean" -}}
+{{- end -}}
 {{- $mcp := .Values.backend.mcp -}}
 {{- if or (not (kindIs "bool" $mcp.enabled)) (omit $mcp "enabled" "resource" "issuer" "jwksUrl" "existingSecret" "key") -}}
   {{- fail "backend.mcp requires a boolean enabled flag and only supported fields" -}}

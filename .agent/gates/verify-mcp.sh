@@ -55,3 +55,11 @@ for invalid in enabled=false resource= issuer= jwksUrl= existingSecret= key= \
   reject "${enabled[@]}" --set-string "backend.mcp.$invalid"
 done
 echo 'Verified disabled, enabled and invalid MCP settings.'
+
+offline=$("${render[@]}" "${enabled[@]}" --set backend.requestOfflineAccess=true)
+grep -Fq 'name: MCP_REQUEST_OFFLINE_ACCESS, value: "true"' <<< "$offline"
+reject "${enabled[@]}" --set-string backend.requestOfflineAccess=false
+if "${render[@]}" --set backend.requestOfflineAccess=true | grep 'MCP_REQUEST_OFFLINE_ACCESS'; then
+  echo 'Offline consent requires enabled MCP' >&2
+  exit 1
+fi
