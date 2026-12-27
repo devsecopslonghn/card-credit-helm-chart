@@ -18,6 +18,13 @@ backend:
   auth:
     existingSecret: ""
     key: CARD_CREDIT_ACCESS_KEY
+  mcp:
+    enabled: false
+    resource: ""
+    issuer: ""
+    jwksUrl: ""
+    existingSecret: ""
+    key: MCP_OWNER_SUBJECT
   resources:
     requests: {cpu: 100m, memory: 256Mi}
     limits: {cpu: "1", memory: 768Mi}

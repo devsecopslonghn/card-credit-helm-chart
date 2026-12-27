@@ -4,6 +4,32 @@ Argo CD deploys starter/ with ingress.enabled=true. The public HTTPS endpoint se
 
 Preserve card-credit-data (SQLite, 1 Gi Longhorn). Before recording real data verify login, access denial, export/restore and volume backups. Promote scanned master release metadata through a chart PR. To roll back this release restore the previous starter image pins together and retain the PVC. Never run legacy hooks against it.
 
+## Optional MCP resource
+
+MCP is disabled by default. The starter renders no MCP environment variables
+until `backend.mcp.enabled` is the boolean `true`. Keep real settings outside Git.
+Enable it only with compatible backend and frontend images and a configured
+OAuth authorization server. The browser login remains independent.
+
+| Starter value | Required when enabled |
+| --- | --- |
+| `backend.mcp.resource` | Public HTTPS URL ending exactly in `/mcp`. Its host must match `ingress.host` when ingress is enabled. |
+| `backend.mcp.issuer` | Exact HTTPS issuer from the provider, preserving any trailing slash. |
+| `backend.mcp.jwksUrl` | Trusted HTTPS endpoint for the provider's public signing keys. |
+| `backend.mcp.existingSecret` | Name of an externally managed Secret in the release namespace. |
+| `backend.mcp.key` | Key containing the allowed owner subject. Defaults to `MCP_OWNER_SUBJECT`. Use a separate key from the browser login. |
+
+Use canonical URLs without credentials, queries or fragments. The chart
+references the subject with a required `secretKeyRef` and creates no Secret.
+Grant `ledger:read` for reading and `ledger:write` only for approved writes.
+The existing ingress sends `/mcp`, `/.well-known/oauth-protected-resource`
+and `/.well-known/oauth-protected-resource/mcp` through the frontend proxy.
+
+Run `./.agent/gates/verify.sh --offline` to check renders using synthetic values.
+Helm does not verify the external Secret, issuer, proxy or tokens. After a
+separately approved rollout, verify discovery and denial of anonymous,
+wrong-owner and insufficient-scope requests before accepting live traffic.
+
 ## Historical documentation
 
 # card-credit-helm-chart
