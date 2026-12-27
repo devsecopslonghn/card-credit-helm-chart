@@ -45,7 +45,7 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: {{ .Values.backend.auth.existingSecret | quote }}
-                  key: {{ .Values.backend.auth.key | quote }}
+                  key: {{ required "backend.auth.key is required when backend.auth.existingSecret is set" .Values.backend.auth.key | quote }}
             {{- end }}
           securityContext:
             allowPrivilegeEscalation: false
