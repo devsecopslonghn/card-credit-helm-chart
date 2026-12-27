@@ -15,6 +15,9 @@ frontend:
     requests: {cpu: 50m, memory: 64Mi}
     limits: {cpu: "1", memory: 256Mi}
 backend:
+  auth:
+    existingSecret: ""
+    key: CARD_CREDIT_ACCESS_KEY
   resources:
     requests: {cpu: 100m, memory: 256Mi}
     limits: {cpu: "1", memory: 768Mi}

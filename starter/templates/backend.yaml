@@ -39,6 +39,14 @@ spec:
             - {name: HOST, value: "0.0.0.0"}
             - {name: PORT, value: "4310"}
             - {name: DATABASE_PATH, value: "/app/data/card-credit.sqlite"}
+            - {name: COOKIE_SECURE, value: "true"}
+            {{- if .Values.backend.auth.existingSecret }}
+            - name: CARD_CREDIT_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.backend.auth.existingSecret | quote }}
+                  key: {{ .Values.backend.auth.key | quote }}
+            {{- end }}
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true

@@ -35,3 +35,15 @@ and later [retired Card Credit](https://github.com/devsecopslonghn/k8s-namepsace
 On 2026-12-26 the cluster had no Card Credit Argo application, namespace or ingress.
 Production values record the last selection. Recheck the live target separately
 before any operational decision. Chart validation does not authorize restoring it.
+
+## Owner ledger rollout preparation (not a release)
+The starter backend accepts an optional externally managed Kubernetes Secret
+through `backend.auth.existingSecret`; its key defaults to
+`CARD_CREDIT_ACCESS_KEY`. Use a randomly generated 32+ character access key
+stored outside Git. The upgraded API fails closed without a configured secret.
+Configure TLS, restrict external access to the owner, verify unauthenticated
+read/write denial, and rehearse JSON export/restore on a disposable volume
+before storing any real data. Do not change the historical root or v2 charts.
+Keep the current starter image pins until both FE and BE publish exact scanned
+digests. This change alone does not upgrade the live image, enable login on the
+old starter, or authorize production sync.

@@ -40,3 +40,12 @@ for component in fe be; do
   grep -Eq "image: \"ghcr[.]io/devsecopslonghn/card-credit-$component:[0-9a-f]{40}@sha256:[0-9a-f]{64}\"$" "$out/starter.yaml"
 done
 grep -q 'claimName: card-credit-data' "$out/starter.yaml"
+helm template card-credit starter --namespace card-credit --set backend.auth.existingSecret=synthetic-owner-key > "$out/starter-owner.yaml"
+grep -q 'name: CARD_CREDIT_ACCESS_KEY' "$out/starter-owner.yaml"
+grep -q 'name: "synthetic-owner-key"' "$out/starter-owner.yaml"
+grep -q 'key: "CARD_CREDIT_ACCESS_KEY"' "$out/starter-owner.yaml"
+grep -q 'name: COOKIE_SECURE, value: "true"' "$out/starter-owner.yaml"
+if grep -q 'name: CARD_CREDIT_ACCESS_KEY' "$out/starter.yaml"; then
+  echo 'Unexpected embedded owner key in default starter' >&2
+  exit 1
+fi

@@ -25,6 +25,10 @@ jobs:
           helm lint --strict starter
           helm template card-credit starter --set ingress.enabled=true > rendered-starter.yaml
           test "$(grep -c ^kind: rendered-starter.yaml)" -eq 6
+          helm template card-credit starter --set backend.auth.existingSecret=synthetic-owner-key > rendered-starter-owner.yaml
+          grep -q 'name: CARD_CREDIT_ACCESS_KEY' rendered-starter-owner.yaml
+          grep -q 'name: "synthetic-owner-key"' rendered-starter-owner.yaml
+          ! grep -q 'name: CARD_CREDIT_ACCESS_KEY' rendered-starter.yaml
           helm lint --strict v2
           helm template card-credit-v2 v2 --namespace card-credit-v2 > rendered-v2.yaml
           helm template card-credit-v2 v2 --namespace card-credit-v2 --set ingress.enabled=true > rendered-v2-ingress.yaml
