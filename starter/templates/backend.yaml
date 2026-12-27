@@ -50,6 +50,9 @@ spec:
             {{- end }}
             {{- if .Values.backend.mcp.enabled }}
             - {name: MCP_ENABLED, value: "true"}
+            {{- if .Values.backend.requestOfflineAccess }}
+            - {name: MCP_REQUEST_OFFLINE_ACCESS, value: "true"}
+            {{- end }}
             - {name: MCP_RESOURCE, value: {{ .Values.backend.mcp.resource | quote }}}
             - {name: MCP_ISSUER, value: {{ .Values.backend.mcp.issuer | quote }}}
             - {name: MCP_JWKS_URL, value: {{ .Values.backend.mcp.jwksUrl | quote }}}

@@ -6,6 +6,8 @@ Preserve card-credit-data (SQLite, 1 Gi Longhorn). Before recording real data ve
 
 ## Optional MCP resource
 
+With MCP enabled, set `backend.requestOfflineAccess: true` to advertise offline consent on all tools. Default off. Refresh tools and reconnect in ChatGPT, then verify the offline session in Keycloak. This option does not grant read or write access. To roll back, set false and refresh tool metadata. Existing grants can be revoked independently in Keycloak.
+
 MCP is disabled by default. The starter renders no MCP environment variables
 until `backend.mcp.enabled` is the boolean `true`. Keep real settings outside Git.
 Enable it only with compatible backend and frontend images and a configured

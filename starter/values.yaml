@@ -5,7 +5,7 @@ image:
     tag: 2b76d7513953b2b03b8c4f01a61dd05bf32ab786@sha256:10d6f0299d23c95b9068b99187306247d7b09b4d18c02424a2befa7310341339
   backend:
     repository: ghcr.io/devsecopslonghn/card-credit-be
-    tag: 8550ea03888e2b9c54dac2aa0767c9e2f9950a10@sha256:60cc6927e2dac4557e550aa23e89f12640dbba0dba14595b7b255ee9509d39a8
+    tag: af436b6a2a6a535fa0f6d5d76e2f95ff65574e1b@sha256:822b287bfeeb6e8c09a01409bb6476393edfdbc6503805560a0532ad9f5cc0d8
   pullPolicy: IfNotPresent
 storage:
   size: 1Gi
@@ -18,6 +18,7 @@ backend:
   auth:
     existingSecret: ""
     key: CARD_CREDIT_ACCESS_KEY
+  requestOfflineAccess: false
   mcp:
     enabled: false
     resource: ""
