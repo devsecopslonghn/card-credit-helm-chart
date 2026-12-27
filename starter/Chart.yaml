@@ -1,0 +1,6 @@
+apiVersion: v2
+name: card-credit-starter
+description: Hello World Card Credit frontend and SQLite API
+type: application
+version: 3.0.0
+appVersion: "3.0.0"

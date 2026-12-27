@@ -22,6 +22,9 @@ jobs:
       - uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4
       - name: Validate opt-in v2 with both ingress modes
         run: |
+          helm lint --strict starter
+          helm template card-credit starter --set ingress.enabled=true > rendered-starter.yaml
+          test "$(grep -c ^kind: rendered-starter.yaml)" -eq 6
           helm lint --strict v2
           helm template card-credit-v2 v2 --namespace card-credit-v2 > rendered-v2.yaml
           helm template card-credit-v2 v2 --namespace card-credit-v2 --set ingress.enabled=true > rendered-v2-ingress.yaml

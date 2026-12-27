@@ -1,0 +1,29 @@
+imagePullSecret: ""
+image:
+  frontend:
+    repository: ghcr.io/devsecopslonghn/card-credit-fe
+    tag: 15fc516e93fdd9ef4687fcdf6cee4e54f80d370c@sha256:a3e0b10627c12a5ba0649825f458bcd37bb5fc5496df0de5a466a4cd92b26565
+  backend:
+    repository: ghcr.io/devsecopslonghn/card-credit-be
+    tag: 4fbd5fa3b2a91c93aa029e5e38de822a61c565b6@sha256:2f9fe7be596cf407c21341174a721b27a359c6b9ab9eb8a8f86976aa5241dfb5
+  pullPolicy: IfNotPresent
+storage:
+  size: 1Gi
+  className: longhorn-workers
+frontend:
+  resources:
+    requests: {cpu: 50m, memory: 64Mi}
+    limits: {cpu: "1", memory: 256Mi}
+backend:
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {cpu: "1", memory: 768Mi}
+ingress:
+  enabled: false
+  name: ""
+  annotations:
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    portal.drgdevlab.com/title: Card Credit
+  className: nginx
+  host: card-credit.apps.drgdevlab.com
+  tlsSecret: ""
