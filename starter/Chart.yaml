@@ -2,5 +2,5 @@ apiVersion: v2
 name: card-credit-starter
 description: Owner ledger Card Credit frontend and SQLite API
 type: application
-version: 3.3.0
-appVersion: "3.3.0"
+version: 3.4.0
+appVersion: "3.4.0"
