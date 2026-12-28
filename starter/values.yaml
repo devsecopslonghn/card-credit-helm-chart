@@ -2,10 +2,10 @@ imagePullSecret: ""
 image:
   frontend:
     repository: ghcr.io/devsecopslonghn/card-credit-fe
-    tag: 2be9a8d6150ba283eea1f05e0425dde116314bc6@sha256:4e9e2df01e763bc8d73d03507d84d7502e7635ebe916327556370eecd39bdc99
+    tag: 6d70e79a75cedfd89304b6b49aa3d146a7444c73@sha256:3b56da9526c11b0d86a0fe8a54ce35c70b7fed7249e897921fe5c02f29b01506
   backend:
     repository: ghcr.io/devsecopslonghn/card-credit-be
-    tag: 071c933e2ca68e367cf34f40b5b9c3915850dab4@sha256:82e97804a1e7f06b65225b750c8c9b33074422d6e99f4699a5e4ad3e0798ed24
+    tag: bcab085653d9d166c1e6bf6659cf86446d829a3e@sha256:3be9765ce269963645c97e90c68f74613a1915696553730b2bfb40b2c97717e2
   pullPolicy: IfNotPresent
 storage:
   size: 1Gi
@@ -34,6 +34,8 @@ ingress:
   name: ""
   annotations:
     nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    # Keep OAuth callback parameters out of ingress access logs.
+    nginx.ingress.kubernetes.io/enable-access-log: "false"
     portal.drgdevlab.com/title: Card Credit
   className: nginx
   host: card-credit.apps.drgdevlab.com

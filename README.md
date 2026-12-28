@@ -1,17 +1,18 @@
 # Active release
 
-Argo CD deploys starter/ with ingress.enabled=true. The public HTTPS endpoint serves the login page and /api/health. Private routes return 503 until backend.auth.existingSecret points at a Vault-managed Secret containing CARD_CREDIT_ACCESS_KEY. Use a random 32+ character key. Secure cookies require HTTPS.
+Argo CD deploys starter/ with ingress.enabled=true. The public HTTPS endpoint serves the login page and /api/health. The web app requires the Keycloak public client card-credit-web with PKCE S256 and an exact HTTPS callback at /api/oidc/callback. Assign the optional card-credit:web scope only to ledger-owner. The backend verifies both the scope and the owner subject. The runtime needs backend.auth.existingSecret for internal session and dashboard link protection. Keep CARD_CREDIT_ACCESS_KEY in Vault. It no longer grants login or API access. Sign-out ends the app session and leaves other Keycloak apps signed in.
+
+Rolling back to 3.3.0 restores access-key authentication and requires explicit approval. Keep the Keycloak client in place during rollback.
 
 Preserve card-credit-data (SQLite, 1 Gi Longhorn). Before recording real data verify login, access denial, export/restore and volume backups. Promote scanned master release metadata through a chart PR. To roll back this release restore the previous starter image pins together and retain the PVC. Never run legacy hooks against it.
 
-## Optional MCP resource
+## Shared Keycloak identity and MCP resource
 
 With MCP enabled, set `backend.requestOfflineAccess: true` to advertise offline consent on all tools. Default off. Refresh tools and reconnect in ChatGPT, then verify the offline session in Keycloak. This option does not grant read or write access. To roll back, set false and refresh tool metadata. Existing grants can be revoked independently in Keycloak.
 
 MCP is disabled by default. The starter renders no MCP environment variables
 until `backend.mcp.enabled` is the boolean `true`. Keep real settings outside Git.
-Enable it only with compatible backend and frontend images and a configured
-OAuth authorization server. The browser login remains independent.
+The 3.4.0 runtime requires it for issuer, origin, signing keys and owner subject. Web and MCP use separate OAuth clients.
 
 | Starter value | Required when enabled |
 | --- | --- |
@@ -19,7 +20,7 @@ OAuth authorization server. The browser login remains independent.
 | `backend.mcp.issuer` | Exact HTTPS issuer from the provider, preserving any trailing slash. |
 | `backend.mcp.jwksUrl` | Trusted HTTPS endpoint for the provider's public signing keys. |
 | `backend.mcp.existingSecret` | Name of an externally managed Secret in the release namespace. |
-| `backend.mcp.key` | Key containing the allowed owner subject. Defaults to `MCP_OWNER_SUBJECT`. Use a separate key from the browser login. |
+| `backend.mcp.key` | Key containing the allowed owner subject. Defaults to `MCP_OWNER_SUBJECT`. Both clients must identify the same owner. |
 
 Use canonical URLs without credentials, queries or fragments. The chart
 references the subject with a required `secretKeyRef` and creates no Secret.
